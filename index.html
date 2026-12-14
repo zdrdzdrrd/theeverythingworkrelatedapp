@@ -8,8 +8,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191918" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eceef2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,7 +17,7 @@
 <style>
 :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: #fbfbfa; }
+body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: #eceef2; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 </style>
@@ -25,60 +25,66 @@ img { max-width: 100%; }
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: Notion-style shell. Fixed sidebar of pages on the left, one wide canvas on the right,
    a slide-in peek panel for task details. Collapses to an off-canvas sidebar on phones. */
 :root {
-  --bg: #fbfbfa;
-  --side: #f5f5f2;
+  --bg: #eceef2;
+  --side: #f6f7f9;
   --card: #ffffff;
-  --fg: #2c2b28;
-  --fg-2: #5f5e59;
-  --muted: #8f8d86;
-  --line: #e9e8e3;
-  --line-2: #dcdad3;
-  --hover: rgba(55, 53, 47, .055);
-  --press: rgba(55, 53, 47, .09);
-  --accent: #2f6bd0;
-  --accent-soft: rgba(47, 107, 208, .1);
+  --fg: #16181d;
+  --fg-2: #4b505c;
+  --muted: #646978;
+  --line: #e4e6eb;
+  --line-2: #d2d5dc;
+  --hover: rgba(22, 24, 29, .05);
+  --press: rgba(22, 24, 29, .08);
+  --accent: #4a56c4;
+  --accent-soft: #e3e6ff;
   --accent-ink: #ffffff;
-  --good: #1f8a5b;
-  --good-soft: rgba(31, 138, 91, .12);
-  --warn: #b07200;
-  --warn-soft: rgba(237, 161, 0, .16);
-  --bad: #cf3f35;
-  --bad-soft: rgba(207, 63, 53, .1);
-  --shadow: 0 1px 2px rgba(15, 15, 10, .05), 0 8px 24px rgba(15, 15, 10, .08);
-  --c0: #2a78d6; --c1: #eb6834; --c2: #1baf7a; --c3: #eda100;
-  --c4: #e87ba4; --c5: #008300; --c6: #4a3aa7; --c7: #e34948;
-  --f-display: "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --f-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --good: #2b7a4e;
+  --good-soft: #d8f1e1;
+  --warn: #965804;
+  --warn-soft: #ffe8cf;
+  --bad: #b63f39;
+  --bad-soft: #ffe0de;
+  --shadow: 0 2px 6px rgba(22, 24, 29, .06), 0 14px 36px rgba(22, 24, 29, .1);
+  --c0: #7b8cf0; --c1: #f19a6b; --c2: #4fbf8f; --c3: #e7b64a;
+  --c4: #ef8fb4; --c5: #7fc46a; --c6: #a993f0; --c7: #f07f7f;
+  --p-lav: #e4e0ff; --p-mint: #d5f0e0; --p-peach: #ffe3cf; --p-sky: #d6e8fb; --p-lime: #e4f4b4; --p-pink: #fbdbe6;
+  --p-ink: #16181d; --p-glass: rgba(255, 255, 255, .62);
+  --f-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --f-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --side-w: 248px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #191918; --side: #1f1f1e; --card: #232322; --fg: #e8e7e2; --fg-2: #b9b8b2; --muted: #8a8983;
-    --line: #2e2e2c; --line-2: #3a3a37; --hover: rgba(255, 255, 255, .055); --press: rgba(255, 255, 255, .09);
-    --accent: #5b93ec; --accent-soft: rgba(91, 147, 236, .16); --accent-ink: #0d1b30;
-    --good: #3fbf86; --good-soft: rgba(63, 191, 134, .14); --warn: #e0a42a; --warn-soft: rgba(224, 164, 42, .16);
-    --bad: #ef6b62; --bad-soft: rgba(239, 107, 98, .14);
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .45);
-    --c0: #3987e5; --c1: #d95926; --c2: #199e70; --c3: #c98500;
-    --c4: #d55181; --c5: #2f9a2f; --c6: #9085e9; --c7: #e66767;
+    --bg: #121317; --side: #17181d; --card: #1c1e24; --fg: #eceef3; --fg-2: #b6bac6; --muted: #8e93a3;
+  --line: #262932; --line-2: #343844; --hover: rgba(255, 255, 255, .05); --press: rgba(255, 255, 255, .08);
+  --accent: #a9b3ff; --accent-soft: rgba(169, 179, 255, .14); --accent-ink: #12131a;
+  --good: #6fd49b; --good-soft: rgba(111, 212, 155, .13); --warn: #f0b46a; --warn-soft: rgba(240, 180, 106, .14);
+  --bad: #ff8a82; --bad-soft: rgba(255, 138, 130, .13);
+  --shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 14px 36px rgba(0, 0, 0, .5);
+  --c0: #7b8cf0; --c1: #f19a6b; --c2: #4fbf8f; --c3: #e7b64a;
+  --c4: #ef8fb4; --c5: #7fc46a; --c6: #a993f0; --c7: #f07f7f;
+  --p-lav: #2a2846; --p-mint: #1b3328; --p-peach: #3a2a1e; --p-sky: #1c2b3c; --p-lime: #2b3418; --p-pink: #3a2231;
+  --p-ink: #eceef3; --p-glass: rgba(255, 255, 255, .07);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #191918; --side: #1f1f1e; --card: #232322; --fg: #e8e7e2; --fg-2: #b9b8b2; --muted: #8a8983;
-  --line: #2e2e2c; --line-2: #3a3a37; --hover: rgba(255, 255, 255, .055); --press: rgba(255, 255, 255, .09);
-  --accent: #5b93ec; --accent-soft: rgba(91, 147, 236, .16); --accent-ink: #0d1b30;
-  --good: #3fbf86; --good-soft: rgba(63, 191, 134, .14); --warn: #e0a42a; --warn-soft: rgba(224, 164, 42, .16);
-  --bad: #ef6b62; --bad-soft: rgba(239, 107, 98, .14);
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .45);
-  --c0: #3987e5; --c1: #d95926; --c2: #199e70; --c3: #c98500;
-  --c4: #d55181; --c5: #2f9a2f; --c6: #9085e9; --c7: #e66767;
+  --bg: #121317; --side: #17181d; --card: #1c1e24; --fg: #eceef3; --fg-2: #b6bac6; --muted: #8e93a3;
+  --line: #262932; --line-2: #343844; --hover: rgba(255, 255, 255, .05); --press: rgba(255, 255, 255, .08);
+  --accent: #a9b3ff; --accent-soft: rgba(169, 179, 255, .14); --accent-ink: #12131a;
+  --good: #6fd49b; --good-soft: rgba(111, 212, 155, .13); --warn: #f0b46a; --warn-soft: rgba(240, 180, 106, .14);
+  --bad: #ff8a82; --bad-soft: rgba(255, 138, 130, .13);
+  --shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 14px 36px rgba(0, 0, 0, .5);
+  --c0: #7b8cf0; --c1: #f19a6b; --c2: #4fbf8f; --c3: #e7b64a;
+  --c4: #ef8fb4; --c5: #7fc46a; --c6: #a993f0; --c7: #f07f7f;
+  --p-lav: #2a2846; --p-mint: #1b3328; --p-peach: #3a2a1e; --p-sky: #1c2b3c; --p-lime: #2b3418; --p-pink: #3a2231;
+  --p-ink: #eceef3; --p-glass: rgba(255, 255, 255, .07);
   color-scheme: dark;
 }
 
@@ -675,6 +681,141 @@ button.tt-row:hover { background: var(--hover); }
 .dclock.on .btn { margin-left: auto; }
 .dclock.warn { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); font-weight: 500; text-align: left; }
 @media (hover: none) { .row-del { opacity: .6; } }
+
+/* ---------- Bold pastel look ---------- */
+.h1, .h1-input { font-family: var(--f-display); letter-spacing: -.035em; }
+.btn { border-radius: 999px; padding: 6px 14px; border-color: transparent; background: var(--card); }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--fg); border-color: var(--fg); color: var(--card); }
+.btn.primary:hover { filter: none; opacity: .86; background: var(--fg); }
+.btn.ghost { background: transparent; }
+.btn.big { min-height: 46px; padding: 10px 22px; font-size: 15px; }
+.btn.danger { background: var(--bad-soft); border-color: transparent; }
+.chip { border-radius: 999px; padding: 1px 9px; }
+.seg { border-radius: 999px; padding: 3px; background: var(--card); }
+.seg button { border-radius: 999px; padding: 5px 13px; }
+.seg button.on { background: var(--fg); color: var(--card); box-shadow: none; }
+.input, .notes-area { border-radius: 12px; border-color: transparent; background: var(--card); }
+.input:focus { border-color: var(--accent); }
+.page { max-width: 1276px; padding-top: 30px; }
+@media (min-width: 761px) { .nowbar { padding-inline: max(48px, calc((100% - 1276px) / 2 + 48px)); } }
+.tile, .panel-box, .time-table, .cands, .welcome, .today-plan { border: 0; border-radius: 22px; }
+.list { background: var(--card); border-radius: 20px; padding: 6px 8px; }
+.list .list { padding: 0; }
+.task { border-radius: 12px; }
+.col { background: rgba(255, 255, 255, .45); border-radius: 22px; padding: 10px; }
+:root[data-theme="dark"] .col { background: rgba(255, 255, 255, .03); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .col { background: rgba(255, 255, 255, .03); } }
+.card { border: 0; border-radius: 16px; padding: 12px; }
+.card.sz-quick { border-left: 5px solid var(--c2); } .card.sz-heavy { border-left: 5px solid var(--c1); } .card.sz-huge { border-left: 5px solid var(--c4); }
+.peek { border-left: 0; border-radius: 26px 0 0 26px; }
+.pal { border: 0; border-radius: 24px; }
+.pal-scrim.over-focus { z-index: 75; }
+.pick-item .pk-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-pop { border: 0; border-radius: 18px; }
+.check { border-radius: 50%; }
+.check.on { background: var(--fg); border-color: var(--fg); color: var(--card); }
+.rank { background: var(--bg); }
+.rank.first { background: var(--p-lime); color: var(--p-ink); }
+.now-lab { background: var(--p-lav); color: var(--p-ink); border-radius: 999px; padding: 2px 9px; }
+.nowbar { background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 0; }
+.timer-pill.run { background: var(--p-lav); color: var(--p-ink); }
+.focus { background: var(--p-lav); color: var(--p-ink); }
+.focus .fs-row { border: 0; }
+.more-toggle { border-radius: 18px; border-color: var(--line-2); }
+.cal-grid, .time-table { border: 0; border-radius: 22px; }
+.tl-wrap, .timeline { border-radius: 22px; }
+.toast { border-radius: 999px; padding: 9px 16px; }
+
+/* top navigation */
+.topnav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 18px 48px 0; max-width: 1276px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.tn-brand { font: 700 20px var(--f-display); letter-spacing: -.02em; margin-right: 6px; }
+.tn-brand span { color: var(--muted); }
+.tn-tabs { display: flex; gap: 2px; flex-wrap: wrap; background: var(--card); border-radius: 999px; padding: 4px; }
+.tn-tab { padding: 7px 14px; border-radius: 999px; font-weight: 500; color: var(--fg-2); display: inline-flex; align-items: center; gap: 6px; }
+.tn-tab:hover { background: var(--hover); color: var(--fg); }
+.tn-tab.on { background: var(--fg); color: var(--card); }
+.tn-caret svg { width: 11px; height: 11px; transform: rotate(90deg); display: block; }
+.tn-badge { background: var(--bad-soft); color: var(--bad); border-radius: 999px; font: 600 11px/18px var(--f-mono); padding: 0 6px; }
+.tn-pop-wrap { position: relative; }
+.tn-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 6px; min-width: 240px; display: flex; flex-direction: column; }
+.tn-pop.right { left: auto; right: 0; }
+.tn-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; text-align: left; color: var(--fg); }
+.tn-item:hover { background: var(--hover); }
+.tn-item svg { width: 16px; height: 16px; color: var(--muted); }
+.tn-item .n { margin-left: auto; font: 500 12px var(--f-mono); color: var(--muted); }
+.tn-sync { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); padding: 8px 12px 4px; }
+.tn-round { width: 40px; height: 40px; border-radius: 50%; background: var(--card); display: grid; place-items: center; color: var(--fg); flex: none; }
+.tn-round:hover { background: var(--press); }
+.tn-round svg { width: 18px; height: 18px; }
+.tn-clock { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--card); font-weight: 600; flex: none; }
+.tn-clock svg { width: 16px; height: 16px; }
+.tn-clock.on { background: var(--p-lime); color: var(--p-ink); }
+.tn-clock.on .pulse { background: var(--p-ink); }
+.tn-clock.warn { background: var(--bad-soft); color: var(--bad); }
+@media (min-width: 761px) { .side, .scrim { display: none !important; } }
+
+/* dashboard tiles */
+.dash-head .h1 { font-size: 34px; margin-top: 2px; }
+.bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: -8px; }
+.bento { background: var(--card); border-radius: 26px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; box-sizing: border-box; }
+.focus-tile { grid-column: span 7; background: var(--p-lav); color: var(--p-ink); min-height: 330px; }
+.plan-tile { grid-column: span 5; }
+.week-tile, .quick-tile, .proj-tile { grid-column: span 4; }
+.quick-tile { background: var(--p-mint); color: var(--p-ink); }
+.kick-pill { align-self: flex-start; background: var(--p-ink); color: var(--p-lav); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.ft-meta { font-size: 13px; opacity: .75; }
+.ft-title { font: 700 clamp(30px, 3.4vw, 44px)/1.05 var(--f-display); letter-spacing: -.035em; margin: 4px 0 0; overflow-wrap: anywhere; }
+.ft-title button { font: inherit; text-align: left; letter-spacing: inherit; }
+.ft-title button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ft-sub { margin: 0; font-size: 13.5px; opacity: .75; }
+.ft-step { display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; font-weight: 500; background: var(--p-glass); border-radius: 16px; padding: 12px 14px; align-self: stretch; }
+.ft-step .check { width: 22px; height: 22px; border-color: currentColor; opacity: .6; background: transparent; }
+.ft-step:hover .check { opacity: 1; }
+.ft-bottom { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.ft-clock { font: 600 54px/1 var(--f-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.focus-tile .btn:not(.primary) { background: var(--p-glass); color: var(--p-ink); }
+.focus-tile .btn.primary { background: var(--p-ink); color: var(--p-lav); border-color: var(--p-ink); }
+.bt-h { font: 700 21px var(--f-display); letter-spacing: -.02em; margin: 0; }
+.seg-prog { display: flex; gap: 6px; }
+.seg-prog span { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+.seg-prog span.on { background: var(--fg); }
+.tile-note { font-size: 13.5px; color: var(--fg-2); background: var(--bg); border-radius: 14px; padding: 9px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.p3 { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--bg); cursor: pointer; }
+.p3:hover { box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.p3-n { font: 700 22px/1 var(--f-display); width: 18px; text-align: center; }
+.p3-t { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.p3.done .p3-t { color: var(--muted); text-decoration: line-through; }
+.p3.done .p3-n { color: var(--muted); }
+.size-pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: var(--p-ink); flex: none; }
+.big-num { font: 700 44px/1 var(--f-display); letter-spacing: -.03em; }
+.mini-bars { display: flex; gap: 8px; height: 86px; }
+.mb { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; }
+.mb-bar { width: 100%; max-width: 30px; background: var(--fg); border-radius: 7px; }
+.mb-bar.today { background: var(--c6); }
+.mb-l { font-size: 11px; color: var(--muted); font-weight: 600; }
+.week-tile .btn { align-self: flex-start; margin-top: auto; }
+.q-item { display: flex; align-items: center; gap: 10px; background: var(--p-glass); border-radius: 14px; padding: 10px 12px; font-weight: 600; cursor: pointer; }
+.q-item .check { background: transparent; border-color: currentColor; opacity: .55; }
+.pj { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 4px 0; }
+.pj-h { display: flex; align-items: center; gap: 8px; }
+.pj-n { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj-bar { display: block; height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; }
+.pj-bar i { display: block; height: 100%; border-radius: 4px; }
+@media (max-width: 1000px) {
+  .focus-tile, .plan-tile { grid-column: span 12; }
+  .week-tile, .quick-tile { grid-column: span 6; }
+  .proj-tile { grid-column: span 12; }
+  .topnav { padding-inline: 24px; }
+}
+@media (max-width: 760px) {
+  .topnav { display: none; }
+  .bento-grid > * { grid-column: span 12 !important; }
+  .bento { padding: 18px; border-radius: 22px; }
+  .ft-clock { font-size: 44px; }
+  .focus-tile { min-height: 0; }
+  .now-sw span { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
@@ -1946,7 +2087,7 @@ function FocusTimer() {
 }
 
 /* ---------- focus mode ---------- */
-function FocusMode({ st, id, close, openTask, onFocus }) {
+function FocusMode({ st, id, close, openTask, onFocus, onPick }) {
   const t = st.tasks[id];
   const [finished, setFinished] = useState(null);
   const [step, setStep] = useState("");
@@ -1972,6 +2113,7 @@ function FocusMode({ st, id, close, openTask, onFocus }) {
       ${p ? html`<span class="chip"><${PMark} p=${p} />${p.name || "Untitled"}</span>` : html`<span></span>`}
       <span class="spacer"></span>
       ${!finished && html`<button class="linkbtn" onClick=${() => { close(); openTask(t.id); }}>Open details</button>`}
+      ${!finished && onPick && html`<button class="btn ghost" onClick=${onPick}><${Icon} n="repeat" />Switch task</button>`}
       <button class="btn" onClick=${close}><${Icon} n="x" />Exit focus</button>
     </div>
     <div class="focus-body">
@@ -2003,7 +2145,7 @@ function FocusMode({ st, id, close, openTask, onFocus }) {
   </div>`;
 }
 
-function NowBar({ st, onFocus, openTask }) {
+function NowBar({ st, onFocus, openTask, onPick }) {
   const t = nowTask(st);
   const tm = useTimer();
   if (!t && !tm) return null;
@@ -2014,6 +2156,7 @@ function NowBar({ st, onFocus, openTask }) {
       <button class="now-t" onClick=${() => openTask(t.id)} title="Open details"><span class="t">${t.title || "Untitled"}</span>${next && html`<span class="now-step hide-sm">${next.text}</span>`}</button>`
     : html`<span class="now-lab">Focus</span><span class="spacer"></span>`}
     <${TimerPill} onClick=${() => t && onFocus(t.id)} />
+    <button class="btn ghost now-sw" onClick=${onPick} title="Choose a different task to focus on"><${Icon} n="repeat" /><span>Switch</span></button>
     ${t && html`<button class="btn primary now-go" onClick=${() => onFocus(t.id)}><${Icon} n="focus" /><span>Focus</span></button>`}
   </div>`;
 }
@@ -2024,6 +2167,196 @@ function DashClock({ st, onClockOut, go }) {
   if (o && o.day.id !== t0) return html`<button class="dclock warn" onClick=${() => go({ view: "time", focus: o.day.id })}><${Icon} n="clock" />Still clocked in from ${dueLabel(o.day.id).toLowerCase()}. Set when you left</button>`;
   if (o) return html`<div class="dclock on"><span class="pulse"></span><span>On the clock since ${fmtTime(o.s.in)} · <b class="mono">${fmtDur(ms)}</b></span><button class="btn" onClick=${onClockOut}><${Icon} n="out" />Clock out</button></div>`;
   return html`<div class="dclock">${ms > 0 ? html`<span class="muted">Today so far <b class="mono">${fmtDur(ms)}</b></span>` : html`<span class="muted">You're not clocked in.</span>`}<button class="linkbtn" onClick=${() => go({ view: "time" })}>Time log</button><button class="btn primary" style=${{ marginLeft: "auto" }} onClick=${clockIn}><${Icon} n="in" />Clock in</button></div>`;
+}
+
+/* ---------- top navigation (wide screens) ---------- */
+function TopNav({ st, route, go, onSearch, onData, onClockOut, onPlan, density, setDensity }) {
+  useTick(30000);
+  const [menu, setMenu] = useState(null);
+  const wrap = useRef(null);
+  useEffect(() => {
+    if (!menu) return;
+    const off = e => { if (wrap.current && !wrap.current.contains(e.target)) setMenu(null); };
+    document.addEventListener("mousedown", off); return () => document.removeEventListener("mousedown", off);
+  }, [menu]);
+  const t0 = today();
+  const projects = Object.values(st.projects).sort((a, b) => a.createdAt - b.createdAt);
+  const overdue = Object.values(st.tasks).filter(t => t.status !== "done" && t.due && t.due < t0).length;
+  const o = openSession(st.days), ms = dayMs(st.days[t0]);
+  const pick = r => { setMenu(null); go(r); };
+  const tab = (key, label, extra) => html`<button class=${"tn-tab" + (route.view === key ? " on" : "")} aria-current=${route.view === key ? "page" : null} onClick=${() => pick({ view: key })}>${label}${extra || null}</button>`;
+  return html`<header class="topnav" ref=${wrap}>
+    <button class="tn-brand" onClick=${() => pick({ view: "dashboard" })}>${OWNER.toLowerCase()}<span>/work</span></button>
+    <nav class="tn-tabs" aria-label="Main">
+      ${tab("dashboard", "Today")}
+      ${tab("today", "Tasks", overdue ? html`<span class="tn-badge" title=${overdue + " running late"}>${overdue}</span>` : null)}
+      <div class="tn-pop-wrap">
+        <button class=${"tn-tab" + (route.view === "project" ? " on" : "")} aria-expanded=${menu === "projects"} onClick=${() => setMenu(menu === "projects" ? null : "projects")}>
+          ${route.view === "project" && st.projects[route.id] ? st.projects[route.id].name || "Untitled" : "Projects"}<span class="tn-caret"><${Icon} n="arrowR" /></span></button>
+        ${menu === "projects" && html`<div class="tn-pop">
+          ${projects.map(p => html`<button key=${p.id} class="tn-item" onClick=${() => pick({ view: "project", id: p.id })}><${PMark} p=${p} /><span>${p.name || "Untitled"}</span>
+            <span class="n">${Object.values(st.tasks).filter(t => t.projectId === p.id && t.status !== "done").length || ""}</span></button>`)}
+          <button class="tn-item" onClick=${() => { const p = newProject({}); pick({ view: "project", id: p.id, fresh: true }); }}><${Icon} n="plus" /><span>New project</span></button>
+        </div>`}
+      </div>
+      ${tab("calendar", "Calendar")}
+      ${tab("timeline", "Timeline")}
+      ${tab("checklist", "Checklist")}
+      ${tab("notes", "Notes")}
+      ${tab("time", "Time")}
+    </nav>
+    <span class="spacer"></span>
+    <button class="tn-round" aria-label="Search" title="Search ( / )" onClick=${onSearch}><${Icon} n="search" /></button>
+    ${o && o.day.id !== t0 ? html`<button class="tn-clock warn" onClick=${() => pick({ view: "time", focus: o.day.id })}><${Icon} n="clock" />Still clocked in</button>`
+      : o ? html`<button class="tn-clock on" onClick=${onClockOut} title="Clock out"><span class="pulse"></span><span class="mono">${fmtDur(ms)}</span> · Clock out</button>`
+      : html`<button class="tn-clock" onClick=${clockIn}><${Icon} n="in" />Clock in</button>`}
+    <div class="tn-pop-wrap">
+      <button class="tn-round" aria-label="More" aria-expanded=${menu === "more"} onClick=${() => setMenu(menu === "more" ? null : "more")}><${Icon} n="dots" w="3" /></button>
+      ${menu === "more" && html`<div class="tn-pop right">
+        <button class="tn-item" onClick=${() => { setMenu(null); onPlan(nextWorkday(t0)); }}><${Icon} n="sunset" /><span>Plan tomorrow</span></button>
+        <button class="tn-item" onClick=${() => { setMenu(null); onData(); }}><${Icon} n="archive" /><span>Backup and import</span></button>
+        <button class="tn-item" onClick=${() => setDensity(density === "comfy" ? "compact" : "comfy")}><${Icon} n="textsize" /><span>${density === "comfy" ? "Smaller text" : "Larger text"}</span></button>
+        <div class="tn-sync"><span class=${"sync" + (st.mode === "db" ? "" : " local")}></span>${st.mode === "db" ? "Saved to your account" : "Saved in this browser"}</div>
+      </div>`}
+    </div>
+  </header>`;
+}
+
+/* ---------- choosing what's in focus ---------- */
+function setNow(id) {
+  const t0 = today(), d = dayDoc(t0);
+  if (d.now !== id) put("days", { ...d, now: id });
+  if (S.tasks[id] && S.tasks[id].status === "todo") setStatus(S.tasks[id], "doing");
+}
+function FocusPicker({ st, close, onPick }) {
+  const [q, setQ] = useState("");
+  const [sel, setSel] = useState(0);
+  const cur = nowTask(st);
+  const plan = (st.days[today()] || {}).plan || [];
+  const list = rankedOpen(Object.values(st.tasks)).filter(t => matchesSearch(t, q, st)).slice(0, 40);
+  const run = t => { close(); onPick(t.id); };
+  return html`<div class="pal-scrim over-focus" onMouseDown=${e => e.target === e.currentTarget && close()}>
+    <div class="pal" role="dialog" aria-label="Choose what to focus on">
+      <input autoFocus value=${q} placeholder="Choose what to focus on" aria-label="Search your open tasks" onInput=${e => { setQ(e.target.value); setSel(0); }}
+        onKeyDown=${e => {
+          if (e.key === "Escape") close();
+          else if (e.key === "ArrowDown") { e.preventDefault(); setSel(Math.min(list.length - 1, sel + 1)); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); setSel(Math.max(0, sel - 1)); }
+          else if (e.key === "Enter" && list[sel]) run(list[sel]);
+        }} />
+      <div class="pal-res">
+        ${list.map((t, i) => html`<button key=${t.id} class=${"pal-item pick-item" + (i === sel ? " on" : "")} onMouseEnter=${() => setSel(i)} onClick=${() => run(t)}>
+          <${RankBadge} t=${t} /><span class="pk-t">${t.title || "Untitled"}</span>
+          ${cur && cur.id === t.id && html`<span class="chip s-doing">In focus</span>`}
+          ${plan.includes(t.id) && html`<span class="chip">Today's 3</span>`}
+          <${Weight} size=${t.size} /></button>`)}
+        ${list.length === 0 && html`<div class="empty">No open tasks match.</div>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- dashboard tiles ---------- */
+const SIZE_TILE = { quick: "var(--p-mint)", medium: "var(--p-sky)", heavy: "var(--p-peach)", huge: "var(--p-pink)" };
+function FocusTile({ st, onFocus, onPick, openTask }) {
+  const tm = useTimer(); useTick(1000);
+  const [mins] = useLS("workspace.focusMins", 25);
+  const doneRef = useRef(null);
+  const t = nowTask(st);
+  if (!t) return html`<section class="bento focus-tile">
+    <span class="kick-pill">Nothing in focus</span>
+    <h2 class="ft-title">Pick one thing to work on</h2>
+    <p class="ft-sub">Everything else can wait while you do it.</p>
+    <div class="ft-bottom"><button class="btn primary big" onClick=${onPick}><${Icon} n="focus" />Choose a task</button></div>
+  </section>`;
+  const p = st.projects[t.projectId], next = nextStepOf(t);
+  const state = !tm ? "idle" : tm.finished ? "fin" : tm.endsAt ? "run" : "pause";
+  const start = m => { setNow(t.id); setTimer({ mins: m, endsAt: Date.now() + m * 60000 }); };
+  const tick = (e) => { burst(e.currentTarget); patch("tasks", t.id, { subtasks: S.tasks[t.id].subtasks.map(x => x.id === next.id ? { ...x, done: true } : x), updatedAt: Date.now() }); };
+  return html`<section class="bento focus-tile">
+    <div class="row">
+      <span class="kick-pill">${state === "run" ? "Focusing" : "Now"}</span>
+      <span class="ft-meta">${p ? p.name || "Untitled" : "No project"}${t.size ? " · " + SIZE_LABEL[t.size] : ""}</span>
+      <span class="spacer"></span>
+      <button class="btn ghost" onClick=${onPick}><${Icon} n="repeat" />Switch</button>
+    </div>
+    <h2 class="ft-title"><button onClick=${() => openTask(t.id)} title="Open details">${t.title || "Untitled"}</button></h2>
+    ${next ? html`<button class="ft-step" onClick=${tick}><span class="check" aria-hidden="true"></span><span>Next: ${next.text}</span></button>`
+      : html`<p class="ft-sub">No steps yet. Go full screen to add a first tiny step.</p>`}
+    <div class="ft-bottom">
+      <div><div class="ft-clock">${state === "idle" ? mins + ":00" : state === "fin" ? "0:00" : fmtClock(timerLeft(tm))}</div>
+        <div class="ft-sub">${state === "idle" ? "Ready when you are" : state === "run" ? "left in this focus block" : state === "pause" ? "Paused" : "Time for a short break"}</div></div>
+      <span class="spacer"></span>
+      ${state === "idle" && html`<button class="btn" onClick=${() => start(mins)}><${Icon} n="play" />Start ${mins} min</button>`}
+      ${state === "run" && html`<button class="btn" onClick=${() => setTimer({ mins: tm.mins, left: timerLeft(tm) })}><${Icon} n="pause" />Pause</button>`}
+      ${state === "pause" && html`<button class="btn" onClick=${() => setTimer({ mins: tm.mins, endsAt: Date.now() + tm.left })}><${Icon} n="play" />Resume</button>`}
+      ${state === "fin" && html`<button class="btn" onClick=${() => start(tm.mins)}><${Icon} n="play" />Another ${tm.mins} min</button>`}
+      <button class="btn" onClick=${() => onFocus(t.id)} title="Full screen focus"><${Icon} n="expand" />Full screen</button>
+      <button ref=${doneRef} class="btn primary" onClick=${() => { burst(doneRef.current); setStatus(t, "done"); }}><${Icon} n="check" />Done</button>
+    </div>
+  </section>`;
+}
+function PlanTile({ st, openTask, onPlan }) {
+  const t0 = today(), d = st.days[t0];
+  const plan = ((d && d.plan) || []).map(id => st.tasks[id]).filter(Boolean);
+  const doneN = plan.filter(t => t.status === "done").length;
+  const next = nextWorkday(t0);
+  const evening = new Date().getHours() >= 16 && !(st.days[next] && st.days[next].plannedAt);
+  const nextName = next === addDays(t0, 1) ? "tomorrow" : WEEKDAY[parseDate(next).getDay()];
+  return html`<section class="bento plan-tile">
+    <div class="row"><h2 class="bt-h">Today's 3</h2>${plan.length > 0 && html`<span class="muted">${doneN === plan.length ? "All done" : doneN + " done"}</span>`}<span class="spacer"></span>
+      <button class="linkbtn" onClick=${() => onPlan(t0)}>${plan.length ? "Edit" : "Pick"}</button></div>
+    ${plan.length > 0 && html`<div class="seg-prog" role="img" aria-label=${doneN + " of " + plan.length + " done"}>${plan.map((t, i) => html`<span key=${i} class=${t.status === "done" ? "on" : ""}></span>`)}</div>`}
+    ${d && d.note && html`<div class="tile-note">${d.note}</div>`}
+    ${plan.map((t, i) => html`<div key=${t.id} class=${"p3" + (t.status === "done" ? " done" : "")} role="button" tabIndex="0" onClick=${() => openTask(t.id)} onKeyDown=${e => e.key === "Enter" && openTask(t.id)}>
+      <span class="p3-n">${i + 1}</span>
+      <${Check} on=${t.status === "done"} onClick=${() => setStatus(t, t.status === "done" ? "todo" : "done")} />
+      <span class="p3-t">${t.title || "Untitled"}</span>
+      ${t.size && html`<span class="size-pill" style=${{ background: SIZE_TILE[t.size] }}>${SIZE_LABEL[t.size]}</span>`}
+    </div>`)}
+    ${plan.length === 0 && html`<div class="plan-empty"><span>No plan for today. Picking 3 tells you where to start.</span><button class="btn primary" onClick=${() => onPlan(t0)}>Pick today's 3</button></div>`}
+    ${evening && html`<button class="linkbtn" style=${{ marginTop: "auto" }} onClick=${() => onPlan(next)}><${Icon} n="sunset" />Before you leave, plan ${nextName}</button>`}
+  </section>`;
+}
+function WeekTile({ st, go, onClockOut }) {
+  useTick(30000);
+  const t0 = today(), ws = weekStart(t0);
+  const days = Array.from({ length: 7 }, (_, i) => { const date = addDays(ws, i); return { date, ms: dayMs(st.days[date]), today: date === t0 }; });
+  const total = days.reduce((n, x) => n + x.ms, 0);
+  const max = Math.max(8 * 36e5, ...days.map(x => x.ms));
+  const o = openSession(st.days);
+  return html`<section class="bento week-tile">
+    <div class="row"><span class="muted">Worked this week</span><span class="spacer"></span><button class="linkbtn" onClick=${() => go({ view: "time" })}>Time log</button></div>
+    <div class="big-num">${(total / 36e5).toFixed(1)}h</div>
+    <div class="mini-bars" aria-hidden="true">${days.map(x => html`<div key=${x.date} class="mb"><span class=${"mb-bar" + (x.today ? " today" : "")} style=${{ height: Math.max(3, x.ms / max * 100) + "%" }} title=${WEEKDAY[parseDate(x.date).getDay()] + ": " + fmtDur(x.ms)}></span><span class="mb-l">${WEEKDAY[parseDate(x.date).getDay()][0]}</span></div>`)}</div>
+    ${o && o.day.id !== t0 ? html`<button class="btn danger" onClick=${() => go({ view: "time", focus: o.day.id })}>Still clocked in from ${dueLabel(o.day.id).toLowerCase()}. Fix it</button>`
+      : o ? html`<button class="btn" onClick=${onClockOut}><${Icon} n="out" />Clock out · <span class="mono">${fmtDur(dayMs(st.days[t0]))}</span></button>`
+      : html`<button class="btn primary" onClick=${clockIn}><${Icon} n="in" />Clock in</button>`}
+  </section>`;
+}
+function QuickTile({ st, openTask }) {
+  const quick = rankedOpen(Object.values(st.tasks)).filter(t => t.size === "quick").slice(0, 4);
+  return html`<section class="bento quick-tile">
+    <h2 class="bt-h">Got 15 minutes?</h2>
+    ${quick.map(t => html`<div key=${t.id} class="q-item" role="button" tabIndex="0" onClick=${() => openTask(t.id)} onKeyDown=${e => e.key === "Enter" && openTask(t.id)}>
+      <${Check} on=${false} onClick=${() => setStatus(t, "done")} /><span>${t.title || "Untitled"}</span></div>`)}
+    ${quick.length === 0 && html`<p class="ft-sub">Size small tasks as Quick (or type ~q when adding one) and they'll wait here for spare moments.</p>`}
+  </section>`;
+}
+function ProjTile({ st, go }) {
+  const tasks = Object.values(st.tasks);
+  const projects = Object.values(st.projects).sort((a, b) => a.createdAt - b.createdAt).slice(0, 5);
+  return html`<section class="bento proj-tile">
+    <h2 class="bt-h">Projects</h2>
+    ${projects.map(p => {
+      const ts = tasks.filter(t => t.projectId === p.id && !isArchived(t));
+      const done = ts.filter(t => t.status === "done").length, pct = ts.length ? Math.round(done / ts.length * 100) : 0;
+      return html`<button key=${p.id} class="pj" onClick=${() => go({ view: "project", id: p.id })}>
+        <span class="pj-h"><${PMark} p=${p} /><span class="pj-n">${p.name || "Untitled"}</span><span class="muted mono">${pct}%</span></span>
+        <span class="pj-bar"><i style=${{ width: pct + "%", background: pcolor(p) }}></i></span></button>`;
+    })}
+    ${projects.length === 0 && html`<p class="ft-sub">No projects yet.</p>`}
+  </section>`;
 }
 
 /* ---------- sidebar ---------- */
@@ -2122,7 +2455,7 @@ function deriveEvents(st) {
   return ev.filter(e => e.at).sort((a, b) => b.at - a.at);
 }
 
-function Dashboard({ st, go, openTask, onPlan, onFocus, onClockOut }) {
+function Dashboard({ st, go, openTask, onPlan, onFocus, onClockOut, onPick }) {
   const [more, setMore] = useLS("workspace.dashMore", false);
   const t0 = today();
   const tasks = Object.values(st.tasks);
@@ -2142,25 +2475,23 @@ function Dashboard({ st, go, openTask, onPlan, onFocus, onClockOut }) {
   const focus = sortTasks([...overdue, ...dueToday]).slice(0, 6);
   const quickOnes = sortTasks(open.filter(t => t.size === "quick")).slice(0, 5);
   return html`<div class="page">
-    <div>
+    <div class="dash-head">
       <div class="crumb">${now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" })}</div>
-      <h1 class="h1" style=${{ marginTop: 4 }}>${greet}, ${OWNER}</h1>
-      <p class="sub">${open.length === 0 ? "Nothing open. Add a task or start a project to get going." : `You have ${dueToday.length} ${dueToday.length === 1 ? "task" : "tasks"} due today${overdue.length ? ` and ${overdue.length} running late` : ""}.`}</p>
+      <h1 class="h1">${greet}, ${OWNER}</h1>
     </div>
-    <${DashClock} st=${st} onClockOut=${onClockOut} go=${go} />
-    <${TodayPlan} st=${st} openTask=${openTask} onPlan=${onPlan} onFocus=${onFocus} />
     ${projects.length === 0 && tasks.length === 0 ? html`<div class="welcome">
       <h2 class="h2" style=${{ fontSize: 16, color: "var(--fg)" }}>Set up your workspace</h2>
       <p class="muted" style=${{ margin: 0 }}>Projects hold tasks, notes and a timeline. Start with whatever is on your mind this week.</p>
       <div class="row"><button class="btn primary" onClick=${() => { const p = newProject({}); go({ view: "project", id: p.id, fresh: true }); }}><${Icon} n="plus" />New project</button>
       <button class="btn" onClick=${() => { const n = newNote({}); go({ view: "notes", id: n.id }); }}><${Icon} n="note" />Write a note</button></div>
     </div>` : null}
-    ${quickOnes.length > 0 && html`<div class="section">
-      <h3 class="h2"><${Weight} size="quick" />Got 15 minutes? <span class="n">${quickOnes.length}</span></h3>
-      <div class="list">
-        ${quickOnes.map(t => html`<${TaskRow} key=${t.id} t=${t} projects=${st.projects} showProject open=${openTask} />`)}
-      </div>
-    </div>`}
+    <div class="bento-grid">
+      <${FocusTile} st=${st} onFocus=${onFocus} onPick=${onPick} openTask=${openTask} />
+      <${PlanTile} st=${st} openTask=${openTask} onPlan=${onPlan} />
+      <${WeekTile} st=${st} go=${go} onClockOut=${onClockOut} />
+      <${QuickTile} st=${st} openTask=${openTask} />
+      <${ProjTile} st=${st} go=${go} />
+    </div>
     <button class=${"more-toggle" + (more ? " on" : "")} onClick=${() => setMore(!more)} aria-expanded=${more}>
       <span class="caret" style=${{ transform: more ? "rotate(90deg)" : "none" }}><${Icon} n="arrowR" /></span>
       <span>${more ? "Hide the details" : "Stats, due dates and activity"}</span>
@@ -3113,6 +3444,8 @@ function App() {
   const [data, setData] = useState(false);
   const [planFor, setPlanFor] = useState(null);
   const [focusId, setFocusId] = useState(null);
+  const [picker, setPicker] = useState(false);
+  const onPick = useCallback(() => setPicker(true), []);
   const [density, setDensity] = useLS("workspace.density", "comfy");
   const onFocus = useCallback(id => {
     const t0 = today(), d = dayDoc(t0);
@@ -3146,8 +3479,9 @@ function App() {
     <div class=${"scrim" + (side ? " open" : "")} onClick=${() => setSide(false)}></div>
     <main class="main" ref=${mainRef}>
       <div class="topbar"><button class="icon-btn" aria-label="Open menu" onClick=${() => setSide(true)}><${Icon} n="menu" /></button><b style=${{ fontWeight: 600 }}>${titles[view] || ""}</b><span class="spacer"></span><button class="icon-btn" aria-label="Search" onClick=${() => setPal(true)}><${Icon} n="search" /></button></div>
-      ${(view !== "dashboard" || TM) && html`<${NowBar} st=${st} onFocus=${onFocus} openTask=${openTask} />`}
-      ${view === "dashboard" && html`<${Dashboard} st=${st} go=${go} openTask=${openTask} onPlan=${onPlan} onFocus=${onFocus} onClockOut=${onClockOut} />`}
+      <${TopNav} st=${st} route=${{ ...route, view }} go=${go} onSearch=${() => setPal(true)} onData=${() => setData(true)} onClockOut=${onClockOut} onPlan=${onPlan} density=${density} setDensity=${setDensity} />
+      ${view !== "dashboard" && html`<${NowBar} st=${st} onFocus=${onFocus} openTask=${openTask} onPick=${onPick} />`}
+      ${view === "dashboard" && html`<${Dashboard} st=${st} go=${go} openTask=${openTask} onPlan=${onPlan} onFocus=${onFocus} onClockOut=${onClockOut} onPick=${onPick} />`}
       ${view === "time" && html`<${TimeView} key=${route.focus || "w"} st=${st} focus=${route.focus} />`}
       ${view === "today" && html`<${TasksView} st=${st} openTask=${openTask} />`}
       ${view === "checklist" && html`<${ChecklistView} st=${st} openTask=${openTask} />`}
@@ -3157,7 +3491,8 @@ function App() {
       ${view === "timeline" && html`<${TimelineView} st=${st} openTask=${openTask} />`}
     </main>
     ${taskId && st.tasks[taskId] && html`<${TaskPanel} key=${taskId} st=${st} id=${taskId} close=${() => setTaskId(null)} go=${go} openTask=${openTask} onFocus=${onFocus} />`}
-    ${focusId && st.tasks[focusId] && html`<${FocusMode} key=${focusId} st=${st} id=${focusId} close=${closeFocus} openTask=${openTask} onFocus=${onFocus} />`}
+    ${focusId && st.tasks[focusId] && html`<${FocusMode} key=${focusId} st=${st} id=${focusId} close=${closeFocus} openTask=${openTask} onFocus=${onFocus} onPick=${onPick} />`}
+    ${picker && html`<${FocusPicker} st=${st} close=${() => setPicker(false)} onPick=${id => { setNow(id); setFocusId(f => f ? id : f); }} />`}
     ${pal && html`<${Palette} st=${st} close=${() => setPal(false)} go=${go} openTask=${openTask} onPlan=${onPlan} onClockOut=${onClockOut} onFocus=${onFocus} />`}
     ${planFor && html`<${PlanModal} key=${planFor.date} st=${st} initial=${planFor.date} clockedOutAt=${planFor.at} close=${() => setPlanFor(null)} openTask=${null} />`}
     ${data && html`<${DataModal} st=${st} close=${() => setData(false)} />`}
